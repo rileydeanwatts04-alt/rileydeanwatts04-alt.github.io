@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Musi</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0911"><meta name="description" content="The app for people who make music"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/192.png"><link rel="apple-touch-icon" href="/icons/apple.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Musi"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#0b0911;color:#e9dfff;font:18px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}img{width:112px;border-radius:26px}p{margin:0;max-width:22em}button{border:0;border-radius:99px;background:#a855f7;color:#fff;font:700 18px system-ui;padding:14px 32px}[hidden]{display:none}</style></head><body><img src="/icons/192.png" alt="Musi"><p id="t" role="status">Opening Musi…</p><button id="b" hidden onclick="location.reload()">Try again</button>
+<script>(async function () {
+  var t = document.getElementById("t"), stop = function (m) { t.textContent = m; document.getElementById("b").hidden = false; };
+  if (!("serviceWorker" in navigator) || !window.caches) return stop("Musi can’t open here. Use Safari on iPhone or Chrome on Android, and turn off private browsing.");
+  if (!window.DecompressionStream) return stop("Your phone’s software is too old for Musi. Update it in Settings, then try again.");
+  try {
+    await navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }); await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) await new Promise(function (ok) { navigator.serviceWorker.addEventListener("controllerchange", ok, { once: true }); setTimeout(ok, 4000); });
+    var last = 0; try { last = +sessionStorage.getItem("musi-boot") || 0; } catch (e) {}
+    if (Date.now() - last < 8000) return stop("Musi didn’t open properly. Check your internet and try again.");
+    t.textContent = "Getting Musi ready. This only happens once.";
+    var r = await (await fetch("/__update")).json(); if (!r.ok) throw new Error(r.why || "update");
+    try { sessionStorage.setItem("musi-boot", Date.now()); } catch (e) {} location.reload();
+  } catch (e) { stop("Musi couldn’t open. Check your internet and try again."); }
+})();</script></body></html>

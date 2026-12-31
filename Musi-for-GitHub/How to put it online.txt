@@ -1,0 +1,9 @@
+PUT MUSI ONLINE WITH GITHUB
+
+1. Sign in to github.com and make a new repository called exactly:
+   rileydeanwatts04-alt.github.io
+   Keep it Public.
+2. On the next page press "uploading an existing file".
+3. Open this folder, select everything in it, and drag it onto the page.
+4. Press "Commit changes".
+5. Wait two minutes, then open https://rileydeanwatts04-alt.github.io on your phone.
